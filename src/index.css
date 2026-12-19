@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; background: #071B13; scroll-padding-top: 80px; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #fff; background: #071B13; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: Sora, 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+::selection { background: #65B889; color: #071B13; }
+:focus-visible { outline: 2px solid #65B889; outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply relative py-24 sm:py-32; }
+  .label { @apply font-display text-xs font-semibold uppercase tracking-[0.22em] text-emerald; }
+  .h2 { @apply font-display text-3xl font-bold uppercase leading-[1.05] sm:text-5xl; }
+  .lead { @apply text-base leading-relaxed text-mist sm:text-lg; }
+  .glass { @apply relative border border-white/10 bg-white/[0.04] backdrop-blur-xl; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply bg-emerald text-ink shadow-[0_0_30px_-6px_rgba(101,184,137,.7)] hover:bg-white hover:shadow-[0_0_40px_-4px_rgba(255,255,255,.5)]; }
+  .btn-ghost { @apply border border-emerald/40 text-white hover:border-emerald hover:bg-emerald/10; }
+  .field { @apply w-full rounded-xl border border-white/10 bg-ink/70 px-4 py-3 text-sm text-white placeholder:text-mist/50 transition focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/30; }
+}
+
+.circuit-bg {
+  background-image:
+    radial-gradient(60% 50% at 80% 0%, rgba(20,92,59,.45), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2365B889' stroke-opacity='.07'%3E%3Cpath d='M0 40h50l20 20h40M160 120h-60l-20-20H40M80 0v40M80 160v-30'/%3E%3Ccircle cx='50' cy='40' r='3'/%3E%3Ccircle cx='110' cy='60' r='3'/%3E%3Ccircle cx='80' cy='130' r='3'/%3E%3C/svg%3E");
+}
+.glow-text { text-shadow: 0 0 40px rgba(101,184,137,.35); }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #145C3B; border-radius: 6px; }
+/* user images contain teal tints: pull them toward emerald, never blue/cyan */
+.tone-emerald { filter: hue-rotate(-16deg) saturate(.95); }
+
+@keyframes pulse-dot { 0%,100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+.pulse-dot { animation: pulse-dot 2.6s ease-in-out infinite; }
+@keyframes scan { from { transform: translateY(0); } to { transform: translateY(var(--scroll, -60%)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+.glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(101,184,137,.16), transparent 60%); }
+.glass:hover::before { opacity: 1; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
