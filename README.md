@@ -46,7 +46,7 @@ Supabase → Authentication → Users → **Add user → Create new user** → e
 Login at `https://YOUR-SITE/admin` with that email and that password. Forgot it? Supabase → Authentication → Users → click the user → *Send password recovery* (or delete and re-create the user, then run `02_make_admin.sql` again).
 
 ## Troubleshooting forms
-Open `https://YOUR-SITE/api/health`. It shows if the functions run, which environment variables are set (true/false only) and whether each database table is reachable. Fix whatever says false / missing, then redeploy.
+Open `https://YOUR-SITE/api/health`. It shows if the functions run, which environment variables are set (true/false only) and whether each database table is reachable. Fix whatever says false / missing, then redeploy. If it says permissions are missing, run `supabase/04_grants.sql` in the Supabase SQL Editor (no redeploy needed).
 
 ## 4. Things you control
 - **Intro video:** the bundled file is `public/media/company-intro.mp4`. Or set `VITE_COMPANY_VIDEO_URL` to a hosted MP4 (or a YouTube `/embed/…` URL).
