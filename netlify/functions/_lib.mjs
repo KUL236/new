@@ -51,6 +51,7 @@ export function dbMessage(error) {
   const c = error?.code || ''
   const m = (error?.message || '').toLowerCase()
   if (c === '42P01' || c === 'PGRST205' || m.includes('could not find the table')) return 'Database tables are missing. Run 01_schema.sql in the Supabase SQL Editor.'
+  if (m.includes('permission denied')) return 'Database permissions are missing. Run 04_grants.sql in the Supabase SQL Editor.'
   if (c === '42501' || m.includes('row-level security')) return 'Wrong Supabase key on the server. Use the service_role key in SUPABASE_SERVICE_ROLE_KEY.'
   if (m.includes('invalid api key') || m.includes('jwt')) return 'Invalid Supabase key on the server. Check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.'
   if (m.includes('fetch failed') || m.includes('enotfound')) return 'Cannot reach Supabase. Check SUPABASE_URL.'

@@ -73,3 +73,10 @@ create policy "admin all feedback" on public.feedback for all to authenticated u
 
 drop policy if exists "admin all chat_logs" on public.chat_logs;
 create policy "admin all chat_logs" on public.chat_logs for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- Table permissions. Newer Supabase projects do not grant these automatically.
+-- Visitors (anon) get nothing; signed-in users are still limited to admins by the policies above.
+grant usage on schema public to service_role, authenticated;
+grant select, insert, update, delete on public.inquiries, public.feedback, public.chat_logs to service_role;
+grant select, update, delete on public.inquiries, public.feedback, public.chat_logs to authenticated;
+grant select on public.admin_users to authenticated;

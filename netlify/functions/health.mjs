@@ -13,7 +13,8 @@ export default async () => {
   if (client) {
     const tables = {}
     for (const t of ['inquiries', 'feedback', 'chat_logs']) {
-      const { error } = await client.from(t).select('id', { head: true, count: 'exact' })
+      // A real GET: HEAD responses have no body, so the error text would be lost
+      const { error } = await client.from(t).select('id').limit(1)
       tables[t] = error ? dbMessage(error) || error.message : 'ok'
     }
     database = tables
